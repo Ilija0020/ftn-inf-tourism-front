@@ -104,6 +104,66 @@ function loadTours(): void {
         });
         actionsDiv.appendChild(deleteButton);
 
+        if (trenutniStatus === "u pripremi") {
+          const publishBtn = document.createElement("button");
+          publishBtn.className = "btn-publish";
+          publishBtn.textContent = "Publish";
+          publishBtn.disabled = true;
+
+          if (tour.id) {
+            tourService
+              .getById(tour.id)
+              .then((fullTourData) => {
+                const hasEnoughKp =
+                  fullTourData.keyPoints && fullTourData.keyPoints.length >= 2;
+                const hasLongDesc =
+                  fullTourData.description &&
+                  fullTourData.description.length >= 250;
+
+                if (hasEnoughKp && hasLongDesc) {
+                  publishBtn.disabled = false;
+                  publishBtn.addEventListener("click", () => {
+                    const cleanTourData: Tour = {
+                      id: fullTourData.id,
+                      name: fullTourData.name,
+                      description: fullTourData.description,
+                      dateTime: fullTourData.dateTime,
+                      maxGuests: fullTourData.maxGuests,
+                      guideId: fullTourData.guideId,
+                      status: "objavljeno",
+                    };
+
+                    tourService
+                      .update(cleanTourData)
+                      .then(() => {
+                        alert("Tour published successfully!");
+                        loadTours();
+                      })
+                      .catch((error) => {
+                        alert("Failed to publish tour.");
+                        console.error(error.status, error.message);
+                      });
+                  });
+                } else {
+                  let reason = "Tour cannot be published because:\n";
+                  if (!hasEnoughKp)
+                    reason += "- It must have at least 3 key points.\n";
+                  if (!hasLongDesc)
+                    reason +=
+                      "- It must have a description longer than 250 characters. Currently it has " +
+                      fullTourData.description.length +
+                      " characters.\n";
+                  publishBtn.title = reason;
+                }
+              })
+              .catch((err) => {
+                alert("Failed to load tour.");
+                console.error(err.status, err.message);
+              });
+          }
+          actionsDiv.appendChild(publishBtn);
+        }
+
         card.appendChild(actionsDiv);
 
         toursContainer.appendChild(card);

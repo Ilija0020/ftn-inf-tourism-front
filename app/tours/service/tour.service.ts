@@ -64,6 +64,52 @@ export class TourService {
       });
   }
 
+  getAllPaged(
+    orderBy: string = "Name",
+    orderDirection: string = "ASC",
+    page: number = 1,
+    pageSize: number = 10,
+  ): Promise<TourResults> {
+    const queryParams = new URLSearchParams({
+      orderBy: orderBy,
+      orderDirection: orderDirection,
+      page: page.toString(),
+      pageSize: pageSize.toString(),
+    });
+    const url = `${this.apiUrl}?${queryParams.toString()}`;
+    return fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((errorMessage) => {
+            throw { status: response.status, message: errorMessage };
+          });
+        }
+        return response.json();
+      })
+      .then((rawData) => {
+        const extractedData = rawData.data;
+        if (extractedData !== undefined) {
+          return {
+            data: extractedData,
+            totalCount: rawData.totalCount,
+          } as TourResults;
+        } else {
+          return {
+            data: rawData,
+            totalCount: rawData.length,
+          } as TourResults;
+        }
+      })
+      .catch((error) => {
+        console.error(
+          "Error fetching paged tours:",
+          error.status,
+          error.message,
+        );
+        throw error;
+      });
+  }
+
   getById(id: number): Promise<Tour> {
     return fetch(this.apiUrl + "/" + id)
       .then((response) => {

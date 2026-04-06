@@ -91,4 +91,18 @@
       }
     }
   }
+  .btn-publish {
+    background-color: #28a745;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken(#28a745, 10%);
+    }
+
+    &:disabled {
+      background-color: #6c757d;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  }
 }
