@@ -32,26 +32,57 @@
         <label for="name">Tour Name:</label>
         <input type="text" name="name" id="name" required />
         <label for="description">Description:</label>
-        <input type="text" name="description" id="description" required />
+        <textarea
+          name="description"
+          id="description"
+          rows="5"
+          required
+        ></textarea>
         <label for="dateTime">Date and Time:</label>
         <input type="datetime-local" name="dateTime" id="dateTime" required />
         <label for="maxGuests">Maximum Guests:</label>
         <input type="number" name="maxGuests" id="maxGuests" min="1" required />
-        <div id="statusContainer">
-          <label for="status">Tour Status:</label>
-          <select id="status" name="status">
-            <option value="u pripremi">U pripremi</option>
-            <option value="objavljeno">Objavljeno</option>
-            <option value="otkazano">Otkazano</option>
-          </select>
-        </div>
+
         <div class="button-group">
-          <button type="button" id="submitBtn">Add Tour</button>
+          <button type="button" id="submitBtn" class="btn-success">
+            Add Tour
+          </button>
           <button type="button" id="cancelBtn" class="cancel-button">
             Cancel
           </button>
         </div>
       </form>
+
+      <div id="keyPointsSection" class="key-points-section">
+        <h3>Key Points</h3>
+        <div id="keyPointsList" class="key-points-list">
+          <!-- key points list for adding over TS -->
+        </div>
+        <button type="button" id="showAddKeyPointBtn" class="btn-info">
+          + Add Key Point
+        </button>
+        <form id="addKeyPointForm" class="add-key-point-form">
+          <h4>New Key Point</h4>
+          <label for="kpName">Name:</label>
+          <input type="text" name="kpName" id="kpName" required />
+          <label for="kpDescription">Description:</label>
+          <input type="text" name="kpDescription" id="kpDescription" required />
+          <label for="kpImageUrl"> Picture URL</label>
+          <input type="text" name="kpImageUrl" id="kpImageUrl" required />
+          <label for="kpLat">Latitude:</label>
+          <input type="number" name="kpLat" id="kpLat" step="any" required />
+          <label for="kpLon">Longitude:</label>
+          <input type="number" name="kpLon" id="kpLon" step="any" required />
+          <div class="button-group">
+            <button type="button" id="submitKpBtn" class="btn-success">
+              Save keypoint
+            </button>
+            <button type="button" id="cancelKpBtn" class="cancel-button">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </body>
 </html>

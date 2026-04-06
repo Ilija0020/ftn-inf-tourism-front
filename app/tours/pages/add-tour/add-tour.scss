@@ -34,23 +34,101 @@
     }
   }
 }
-
-#statusContainer {
+.key-points-section {
   display: none;
+  width: 400px;
+  margin-top: 40px;
+
+  h3 {
+    color: $primary-color;
+    border-bottom: 2px solid $primary-color;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  }
+}
+
+.key-points-list {
+  display: flex;
   flex-direction: column;
+  gap: 10px;
   margin-bottom: 15px;
+}
 
-  select {
-    padding: 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+.btn-info {
+  width: 100%;
+  background-color: #17a2b8;
+  color: white;
+  &:hover {
+    background-color: darken(#17a2b8, 10%);
+  }
+}
+
+.add-key-point-form {
+  display: none;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+
+  h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
     font-size: 14px;
-    background-color: white;
-    cursor: pointer;
+  }
+  input {
+    width: 100%;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+  }
 
-    &:focus {
-      outline: none;
-      border-color: $primary-color;
+  .btn-success {
+    background-color: #28a745;
+    color: white;
+    &:hover {
+      background-color: darken(#28a745, 10%);
+    }
+  }
+}
+
+.key-point-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+
+  .kp-info {
+    h5 {
+      margin: 0 0 5px 0;
+      color: $primary-color;
+    }
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+    }
+  }
+
+  .btn-delete-kp {
+    background-color: $warn-color;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+
+    &:hover {
+      background-color: darken($warn-color, 10%);
     }
   }
 }
