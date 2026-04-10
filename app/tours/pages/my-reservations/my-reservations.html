@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GastroTrip - My Reservations</title>
+    <link rel="stylesheet" href="../../../styles/global.scss" />
+    <link rel="stylesheet" href="my-reservations.scss" />
+    <script type="module" src="my-reservations.ts"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="/index.html">Home</a></li>
+        <li class="nav-item">
+          <a href="/tours/pages/explore-tours/explore-tours.html"
+            >Explore Tours</a
+          >
+        </li>
+        <li class="nav-item" id="nav-add-tour">
+          <a href="/tours/pages/add-tour/add-tour.html">Add Tour</a>
+        </li>
+        <li class="nav-item" id="nav-my-tours">
+          <a href="/tours/pages/tour-list/tour-list.html">My Tours</a>
+        </li>
+        <li class="nav-item" id="nav-my-reservations">
+          <a href="/tours/pages/my-reservations/my-reservations.html"
+            >My Reservations</a
+          >
+        </li>
+
+        <li class="nav-item" id="login">
+          <a href="/users/pages/login/login.html">Login</a>
+        </li>
+        <li class="nav-item" id="logout"><a href="/index.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="list-container">
+      <h2>My Reservations</h2>
+
+      <div id="reservationsContainer" class="tours-container"></div>
+    </div>
+  </body>
+</html>

@@ -1,3 +1,5 @@
+import { KeyPoint } from "./key-point.model";
+
 export interface Tour {
   id?: number;
   name: string;
@@ -6,6 +8,7 @@ export interface Tour {
   maxGuests: number;
   status?: string;
   guideId: number;
+  keyPoints?: KeyPoint[];
 }
 
 export interface TourResults {
