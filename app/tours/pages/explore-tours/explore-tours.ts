@@ -1,10 +1,12 @@
 import { initAuth } from "../../../auth";
+import { TourReservationService } from "../../service/tour-reservation.service";
 import { TourService } from "../../service/tour.service";
 
 const tourService = new TourService();
+const reservationService = new TourReservationService();
 
 let currentPage = 1;
-let pageSize = 10;
+let pageSize = 5;
 let orderBy = "Name";
 let orderDirection = "ASC";
 
@@ -117,9 +119,77 @@ function renderData(): void {
                   kpHTML += "<li>No key points added yet.</li>";
                 }
                 kpHTML += "</ul>";
+
+                const touristId = localStorage.getItem("id");
+                const role = localStorage.getItem("role");
+
+                if (touristId && role !== "vodic") {
+                  kpHTML += `
+                  <div class="booking-container">
+                  <h4>Book this Tour</h4>
+                  <div class="booking-form-row">
+                  <label> Guests:</label>
+                  <input type="number" id="guests-${tour.id}" class="guests-input" min="1" value="1">
+                  <button id="book-btn-${tour.id}" class="btn-success btn-book">Book</button>
+                  </div>
+                  <p id="book-error-${tour.id}" class="booking-error"></p> 
+                  </div>
+                  `;
+                }
+
                 detailsContainer.innerHTML = kpHTML;
                 detailsContainer.style.display = "block";
                 detailsBtn.textContent = "Hide Details";
+
+                if (touristId && role !== "vodic") {
+                  const bookBtn = document.getElementById(
+                    `book-btn-${tour.id}`,
+                  ) as HTMLButtonElement;
+                  const guestsInput = document.getElementById(
+                    `guests-${tour.id}`,
+                  ) as HTMLInputElement;
+                  const errorMsg = document.getElementById(
+                    `book-error-${tour.id}`,
+                  ) as HTMLParagraphElement;
+
+                  bookBtn.addEventListener("click", () => {
+                    const guestsCount = parseInt(guestsInput.value);
+                    if (isNaN(guestsCount) || guestsCount <= 0) {
+                      errorMsg.textContent =
+                        "Please enter a valid number of guests.";
+                      errorMsg.style.display = "block";
+                      return;
+                    }
+
+                    errorMsg.style.display = "none";
+                    bookBtn.textContent = "Booking...";
+                    bookBtn.disabled = true;
+
+                    reservationService
+                      .create(tour.id!, {
+                        tourId: tour.id!,
+                        touristId: parseInt(touristId),
+                        numberOfPeople: guestsCount,
+                      })
+                      .then(() => {
+                        alert("Reservation successful!");
+                        window.location.href =
+                          "/tours/pages/my-reservation/my-reservation.html";
+                      })
+                      .catch((error) => {
+                        bookBtn.textContent = "Book";
+                        bookBtn.disabled = false;
+                        errorMsg.style.display = "block";
+
+                        if (error.status === 400) {
+                          errorMsg.textContent = error.message;
+                        } else {
+                          errorMsg.textContent =
+                            error.message || "An error occurred.";
+                        }
+                      });
+                  });
+                }
               });
             } else {
               detailsContainer.style.display = "block";

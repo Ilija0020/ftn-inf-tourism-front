@@ -65,6 +65,8 @@
     font-size: 14px;
     color: #333;
     margin-bottom: 15px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .btn-details {
@@ -110,4 +112,42 @@
   span {
     font-weight: bold;
   }
+}
+
+.booking-container {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+
+  h4 {
+    margin-top: 0;
+    color: $primary-color;
+    margin-bottom: 10px;
+  }
+}
+
+.booking-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  .guests-input {
+    width: 60px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .btn-book {
+    padding: 6px 15px;
+    margin: 0;
+  }
+}
+
+.booking-error {
+  color: $warn-color;
+  font-size: 14px;
+  margin-top: 10px;
+  display: none;
+  font-weight: bold;
 }
